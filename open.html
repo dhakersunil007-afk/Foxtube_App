@@ -1,72 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Opening FoxTube...</title>
-  <style>
-    body {
-      margin: 0;
-      background: #0f0f13;
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      text-align: center;
-      padding: 20px;
-    }
-    .card {
-      background: #1b1b22;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 20px;
-      padding: 28px 22px;
-      max-width: 340px;
-      width: 100%;
-    }
-    h2 { margin: 0 0 8px; font-size: 20px; }
-    p { margin: 0 0 20px; color: #aaa; font-size: 14px; }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 13px 0;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      margin-bottom: 10px;
-      box-sizing: border-box;
-    }
-    .btn-app { background: #1DB954; color: #000; }
-    .btn-store { background: #E50914; color: #fff; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h2 id="songTitle">FoxTube Music</h2>
-    <p>Opening in FoxTube App...</p>
-    <a id="openAppBtn" class="btn btn-app" href="#">Open in FoxTube</a>
-    <a class="btn btn-store" href="https://play.google.com/store/apps/details?id=com.foxstarstudios.foxtube">Download on Google Play</a>
-  </div>
-
-  <script>
+<script>
     const params = new URLSearchParams(window.location.search);
-    const audioUrl = params.get("url") || "";
-    const title = params.get("title") || "FoxTube Audio";
-    const img = params.get("img") || "";
-    const channel = params.get("channel") || "FoxTube";
+    const a = params.get("a") || "";
+    const t = params.get("t") || "";
+    const url = params.get("url") || "";
 
-    document.getElementById("songTitle").innerText = title;
+    const query = a
+      ? a=${encodeURIComponent(a)}&t=${encodeURIComponent(t)}
+      : url=${encodeURIComponent(url)};
 
-    const query = `url=${encodeURIComponent(audioUrl)}&title=${encodeURIComponent(title)}&img=${encodeURIComponent(img)}&channel=${encodeURIComponent(channel)}`;
     const playStoreFallback = encodeURIComponent("https://play.google.com/store/apps/details?id=com.foxstarstudios.foxtube");
-
-    // App installed hai toh FoxTube khulega, nahi hai toh seedha Google Play Store khulega
-    const intentUrl = `intent://open?${query}#Intent;scheme=foxtube;package=com.foxstarstudios.foxtube;S.browser_fallback_url=${playStoreFallback};end`;
+    const intentUrl = intent://open?${query}#Intent;scheme=foxtube;package=com.foxstarstudios.foxtube;S.browser_fallback_url=${playStoreFallback};end;
 
     document.getElementById("openAppBtn").href = intentUrl;
     window.location.replace(intentUrl);
   </script>
-</body>
-</html>
