@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoxTube - Copyright & DMCA Takedown Portal</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f0f0f; color: #f1f1f1; margin: 0; padding: 20px; }
+    .container { max-width: 620px; margin: 24px auto; background: #1a1a1a; padding: 28px; border-radius: 12px; border: 1px solid #2c2c2c; }
+    h1 { margin-top: 0; font-size: 22px; color: #ff4d4d; }
+    p.sub { color: #aaa; font-size: 14px; line-height: 1.5; }
+    label { display: block; margin-top: 16px; font-size: 14px; font-weight: 600; }
+    input[type="text"], input[type="email"], input[type="url"] {
+      width: 100%; box-sizing: border-box; padding: 10px 12px; margin-top: 6px;
+      background: #111; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 14px;
+    }
+    .check-row { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13px; color: #ccc; }
+    button {
+      margin-top: 22px; width: 100%; padding: 12px; background: #e53935; color: #fff;
+      border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    button:disabled { background: #555; cursor: not-allowed; }
+    #statusMsg { margin-top: 16px; font-size: 14px; padding: 12px; border-radius: 8px; display: none; }
+    .success { background: #14361f; color: #7dff9b; border: 1px solid #266b3c; }
+    .error { background: #3b1414; color: #ff8a8a; border: 1px solid #7a2323; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>FoxTube Copyright Takedown Portal</h1>
+    <p class="sub">
+      If you are a copyright owner or authorized agent and believe content on FoxTube infringes your rights,
+      submit this form. Verified requests are processed within 24–48 hours.
+    </p>
+
+    <form id="dmcaForm">
+      <label>Infringing FoxTube Video URL or Video ID *</label>
+      <input type="text" id="videoUrl" placeholder="e.g. Video ID or share link" required />
+
+      <label>Name of Copyrighted Work *</label>
+      <input type="text" id="workName" placeholder="e.g. Movie / TV Episode / Song Title" required />
+
+      <label>Copyright Owner Full Name *</label>
+      <input type="text" id="ownerName" placeholder="Your legal name" required />
+
+      <label>Company / Studio Name (Optional)</label>
+      <input type="text" id="companyName" placeholder="e.g. Sony Pictures / T-Series" />
+
+      <label>Official Contact Email *</label>
+      <input type="email" id="ownerEmail" placeholder="legal@company.com" required />
+
+      <label>Original Content Link / Proof of Ownership (Optional)</label>
+      <input type="url" id="proofUrl" placeholder="https://..." />
+
+      <label>Electronic Signature (Type your full legal name) *</label>
+      <input type="text" id="signature" placeholder="Full legal name" required />
+
+      <div class="check-row">
+        <input type="checkbox" id="goodFaith" required />
+        <span>I have a good faith belief that the reported use is not authorized by the copyright owner, its agent, or the law.</span>
+      </div>
+
+      <div class="check-row">
+        <input type="checkbox" id="perjury" required />
+        <span>I state, under penalty of perjury, that the information in this notice is accurate and I am the copyright owner or authorized to act on their behalf.</span>
+      </div>
+
+      <button type="submit" id="submitBtn">Submit Takedown Notice</button>
+      <div id="statusMsg"></div>
+    </form>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://wavkvajxccwibixpxtkh.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_a2mdnkS_Ifly9NW3nvpboQ_E6Ghin-F";
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const form = document.getElementById("dmcaForm");
+    const btn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+      statusMsg.style.display = "none";
+
+      const { error } = await client.from("dmca_requests").insert([{
+        video_url_or_id: document.getElementById("videoUrl").value.trim(),
+        copyrighted_work: document.getElementById("workName").value.trim(),
+        owner_name: document.getElementById("ownerName").value.trim(),
+        company_name: document.getElementById("companyName").value.trim() || null,
+        owner_email: document.getElementById("ownerEmail").value.trim(),
+        proof_url: document.getElementById("proofUrl").value.trim() || null,
+        signature: document.getElementById("signature").value.trim()
+      }]);
+
+      btn.disabled = false;
+      btn.textContent = "Submit Takedown Notice";
+      statusMsg.style.display = "block";
+
+      if (error) {
+        statusMsg.className = "error";
+        statusMsg.textContent = "Submission failed: " + error.message;
+      } else {
+        statusMsg.className = "success";
+        statusMsg.textContent = "Takedown notice received. Our team will review and act within 24–48 hours.";
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
