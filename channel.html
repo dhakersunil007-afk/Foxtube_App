@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Channel on FoxTube</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f0f0f; color: #fff; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; padding: 20px; }
+    .card { background: #1a1a1a; padding: 28px 24px; border-radius: 16px; border: 1px solid #2c2c2c; max-width: 380px; width: 100%; }
+    h2 { margin: 0 0 8px 0; font-size: 20px; }
+    p { color: #aaa; font-size: 14px; margin: 0 0 22px 0; }
+    .btn { display: block; width: 100%; box-sizing: border-box; padding: 13px; border-radius: 25px; text-decoration: none; font-weight: bold; font-size: 15px; margin-bottom: 10px; }
+    .primary { background: #e53935; color: #fff; }
+    .secondary { background: #2a2a2a; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 id="chTitle">FoxTube Channel</h2>
+    <p>Opening channel in FoxTube app...</p>
+    <a id="openAppBtn" class="btn primary" href="#">Open in FoxTube App</a>
+    <a id="playStoreBtn" class="btn secondary" href="https://play.google.com/store/apps/details?id=com.foxstarstudios.foxtube">Download FoxTube on Play Store</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const chName = params.get("name") || "FoxTube";
+    document.getElementById("chTitle").textContent = chName;
+
+    const playStoreUrl = "https://play.google.com/store/apps/details?id=com.foxstarstudios.foxtube";
+    const intentUrl = "intent://channel?name=" + encodeURIComponent(chName) +
+      "#Intent;scheme=foxtube;package=com.foxstarstudios.foxtube;S.browser_fallback_url=" +
+      encodeURIComponent(playStoreUrl) + ";end";
+
+    document.getElementById("openAppBtn").href = intentUrl;
+
+    // Page khulte hi automatic app open karega (ya Play Store par bhejega)
+    window.location.href = intentUrl;
+  </script>
+</body>
+</html>
